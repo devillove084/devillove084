@@ -1,25 +1,21 @@
-<h1>
+<h1 align="center">
   <picture>
     <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/huanbing.svg">
     <img src="./assets/huanbing-still.svg" width="720" alt="Huanbing. LLM inference systems and AI infrastructure.">
   </picture>
 </h1>
 
-I build infrastructure for LLM inference, with an emphasis on how models execute and how accelerators exchange state. My open-source work spans serving runtimes, collective communication, and the storage and transport paths those systems depend on.
+<p align="center">
+  I build infrastructure for LLM inference, with an emphasis on how models execute and how accelerators exchange state. My open-source work spans serving runtimes, collective communication, and the storage and transport paths those systems depend on.
+</p>
 
-[Notes](https://devillove084.xyz/) · [Email](mailto:luhuanbing084@gmail.com)
-
-## Current focus
-
-<!-- PROFILE:CURRENT_FOCUS:START -->
-
-<img src="./assets/focus.svg" width="720" alt="Current engineering focus. Accelerator collectives and serving topology from work in Plait. LLM inference runtimes from work in RTP-LLM, Ferrule. Training data and runtime integration from work in RTP-LLM.">
-
-<!-- PROFILE:CURRENT_FOCUS:END -->
+<p align="center">
+  <a href="#selected-projects">Projects</a> · <a href="#current-focus">Focus</a> · <a href="#activity-overview">Activity</a> · <a href="https://devillove084.xyz/">Notes</a> · <a href="mailto:luhuanbing084@gmail.com">Email</a>
+</p>
 
 ## Selected projects
 
-<p>
+<p align="center">
   <a href="https://github.com/devillove084/Plait"><img src="./assets/work-plait.svg" width="350" alt="Plait, a personal project. Versioned accelerator groups and rankless collectives."></a>
   <a href="https://github.com/devillove084/Ferrule"><img src="./assets/work-ferrule.svg" width="350" alt="Ferrule, a personal project. Rust inference with paged KV state and expert residency."></a>
 </p>
@@ -28,7 +24,15 @@ I build infrastructure for LLM inference, with an emphasis on how models execute
 
 **Ferrule** · I added a decoded FP8 weight cache so the CUDA linear path can reuse prepared weights. [FP8 cache commit](https://github.com/devillove084/Ferrule/commit/e0f347d527689a3425f3fd2f2e6095f00789d55b) · [Runtime design](https://github.com/devillove084/Ferrule#why-ferrule)
 
-## Recently active
+## Current focus
+
+<!-- PROFILE:CURRENT_FOCUS:START -->
+
+<p align="center"><img src="./assets/focus.svg" width="720" alt="Current engineering focus. Accelerator collectives and serving topology from work in Plait. LLM inference runtimes from work in RTP-LLM, Ferrule. Training data and runtime integration from work in RTP-LLM."></p>
+
+<!-- PROFILE:CURRENT_FOCUS:END -->
+
+### Recently active
 
 <!-- PROFILE:ACTIVE_PROJECTS:START -->
 
@@ -46,12 +50,18 @@ Accelerator placement and reconfiguration, KV-cache and expert residency, and mo
 
 <!-- PROFILE:ACTIVITY_OVERVIEW:START -->
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
-  <img src="./assets/activity-light.svg" alt="Monthly public activity. Jul, 3 code repositories, 0 merged PRs. Aug, 4 code repositories, 0 merged PRs. Sep, 1 code repository, 0 merged PRs. Oct, 2 code repositories, 2 merged PRs. Nov, 2 code repositories, 2 merged PRs. Dec, 1 code repository, 0 merged PRs." width="720">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
+    <img src="./assets/activity-light.svg" alt="Monthly public activity. Jul, 3 code repositories, 0 merged PRs. Aug, 4 code repositories, 0 merged PRs. Sep, 1 code repository, 0 merged PRs. Oct, 2 code repositories, 2 merged PRs. Nov, 2 code repositories, 2 merged PRs. Dec, 1 code repository, 0 merged PRs." width="350">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg">
+    <img src="./assets/languages-light.svg" alt="Touched files in sampled public changes. Rust 961, Python 270, C++ 228, CUDA 91." width="350">
+  </picture>
+</p>
 
-<sub>Six calendar months of public work. Repositories are counted from sampled diffs and merged PRs. The current month is in progress.</sub>
+<sub>Activity covers six calendar months, including the current month in progress. Language counts are file touches from sampled public diffs.</sub>
 
 <!-- PROFILE:ACTIVITY_OVERVIEW:END -->
 

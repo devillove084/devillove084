@@ -12,12 +12,29 @@ from .validator import boundaries
 from .writer import canonical, input_id
 
 MEMO = re.compile(r"^<!-- profile-copy (\{.*\}) -->\r?$", re.MULTILINE)
-ACTIVITY = """<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
-  <img src="./assets/activity-light.svg" alt="{alt}" width="720">
-</picture>
+DASHBOARD_PALETTE = {
+    "light": ("#f8fbff", "#f7f1ff", "#c9ccde", "#202844", "#4f5970", "#117d77", "#874dab"),
+    "dark": ("#141f32", "#251d36", "#4a4f69", "#eff2ff", "#adb7cd", "#78e4d1", "#d0a6ff"),
+}
 
-<sub>Six calendar months of public work. Repositories are counted from sampled diffs and merged PRs. The current month is in progress.</sub>"""
+
+def picture(asset, description):
+    alt = escape(description, {'"': "&quot;"})
+    return f"""  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/{asset}-dark.svg">
+    <img src="./assets/{asset}-light.svg" alt="{alt}" width="350">
+  </picture>"""
+
+
+def dashboard(activity_description, languages):
+    language_summary = ", ".join(f"{name} {count}" for name, count in languages)
+    language_alt = f"Touched files in sampled public changes. {language_summary}." if languages else "No language data in the sample."
+    return f"""<p align="center">
+{picture("activity", activity_description)}
+{picture("languages", language_alt)}
+</p>
+
+<sub>Activity covers six calendar months, including the current month in progress. Language counts are file touches from sampled public diffs.</sub>"""
 
 
 def inline(text):
@@ -65,7 +82,7 @@ def build(root, document, analysis, config, choices, defaults, inputs, selected)
     focus = [topics[key] for key in choices["focus"]]
     focus_alt = focus_description(focus)
     alt_attr = escape(focus_alt, {'"': "&quot;"})
-    focus_line = f'<img src="./assets/focus.svg" width="720" alt="{alt_attr}">'
+    focus_line = f'<p align="center"><img src="./assets/focus.svg" width="720" alt="{alt_attr}"></p>'
     if choices != defaults:
         focus_line += memo_line(dict(key=input_id(inputs), selection=choices))
 
@@ -85,10 +102,11 @@ def build(root, document, analysis, config, choices, defaults, inputs, selected)
         f"{row['merged']} merged {'PR' if row['merged'] == 1 else 'PRs'}"
         for row in months
     ) + "."
+    languages = top_languages(analysis["languages"])
     regions = {
         "CURRENT_FOCUS": focus_line,
         "ACTIVE_PROJECTS": "\n".join(active[:config["display"]["active_limit"]]) or "No recent substantial public project activity.",
-        "ACTIVITY_OVERVIEW": ACTIVITY.format(alt=alt),
+        "ACTIVITY_OVERVIEW": dashboard(alt, languages),
     }
     files = {root / "README.md": replace_regions(document, {name: regions[name] for name in selected})}
     if "CURRENT_FOCUS" in selected:
@@ -96,6 +114,7 @@ def build(root, document, analysis, config, choices, defaults, inputs, selected)
     if "ACTIVITY_OVERVIEW" in selected:
         for theme in ("light", "dark"):
             files[root / "assets" / f"activity-{theme}.svg"] = render_activity(months, theme)
+            files[root / "assets" / f"languages-{theme}.svg"] = render_languages(languages, theme)
     return files
 
 
@@ -170,34 +189,66 @@ def row_center(index, count, height):
     return 43 + (2 * index + 1) * (height - 52) // (2 * count)
 
 
-def render_activity(months, theme):
-    palette = {
-        "light": ("#ffffff", "#d0d7de", "#24292f", "#4c5867", "#116c67", "#7c49a5"),
-        "dark": ("#0d1117", "#30363d", "#e6edf3", "#9ba8b6", "#4dd4c5", "#c49cf0"),
-    }
-    bg, border, fg, muted, aqua, plum = palette[theme]
-    # Two measures share the same scale. Counts are also printed above each bar.
-    scale = max(1, *(max(row["repositories"], row["merged"]) for row in months))
-    lines = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" role="img" aria-labelledby="title description">',
-        '<title id="title">Public engineering activity</title>',
-        '<desc id="description">Monthly code repositories and authored merged pull requests.</desc>',
-        f'<rect x="0.5" y="0.5" width="719" height="189" rx="12" fill="{bg}" stroke="{border}"/>',
-        f'<g font-family="ui-monospace, Menlo, Consolas, monospace" fill="{fg}">',
-        f'<text x="20" y="29" font-size="17" font-weight="700">Public engineering activity</text>',
-        f'<circle cx="25" cy="52" r="4.5" fill="{aqua}"/><text x="37" y="57" font-size="13">Code repositories</text>',
-        f'<circle cx="207" cy="52" r="4.5" fill="{plum}"/><text x="219" y="57" font-size="13">Merged PRs</text>',
-        f'<line x1="20" y1="153" x2="700" y2="153" stroke="{border}"/>',
+def top_languages(counts):
+    # The .h extension does not reliably distinguish C from C++.
+    eligible = ((name, count) for name, count in counts.items() if count > 0 and name != "C/C++")
+    return sorted(eligible, key=lambda entry: (-entry[1], entry[0]))[:4]
+
+
+def dashboard_frame(title, description, theme):
+    top, bottom, border, ink, _, _, _ = DASHBOARD_PALETTE[theme]
+    return [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 350 218" role="img" aria-labelledby="title description">',
+        f'<title id="title">{escape(title)}</title>',
+        f'<desc id="description">{escape(description)}</desc>',
+        '<defs><linearGradient id="panel" x2="1" y2="1">'
+        f'<stop stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/></linearGradient></defs>',
+        f'<rect x="0.5" y="0.5" width="349" height="209" rx="12" fill="url(#panel)" stroke="{border}"/>',
+        f'<g font-family="system-ui, sans-serif" fill="{ink}">',
+        f'<text x="17" y="31" font-size="18" font-weight="700">{escape(title)}</text>',
     ]
+
+
+def render_activity(months, theme):
+    _, _, border, _, muted, aqua, plum = DASHBOARD_PALETTE[theme]
+    scale = max((max(row["repositories"], row["merged"]) for row in months), default=1) or 1
+    lines = dashboard_frame("Public activity", "Monthly code repositories and authored merged pull requests.", theme)
+    lines.extend([
+        f'<circle cx="21" cy="53" r="3.5" fill="{aqua}"/><text x="31" y="57" font-size="12">Code repositories</text>',
+        f'<circle cx="152" cy="53" r="3.5" fill="{plum}"/><text x="162" y="57" font-size="12">Merged PRs</text>',
+    ])
+    for y in (95, 122, 149, 177):
+        lines.append(f'<line x1="17" y1="{y}" x2="333" y2="{y}" stroke="{border}" opacity=".65"/>')
     for index, row in enumerate(months):
-        x = 75 + index * 114
-        for bar_x, val, color in ((x - 22, row["repositories"], aqua), (x + 3, row["merged"], plum)):
-            height = round(val / scale * 66)
-            if height:
-                lines.append(f'<rect x="{bar_x}" y="{153 - height}" width="19" height="{height}" rx="2" fill="{color}"/>')
-            lines.append(f'<text x="{bar_x + 9.5}" y="{147 - height}" text-anchor="middle" font-size="13">{val}</text>')
+        x = 42 + index * 53
+        for bar_x, val, color in ((x - 13, row["repositories"], aqua), (x + 2, row["merged"], plum)):
+            if val:
+                height = max(2, round(val / scale * 87))
+                lines.append(f'<rect x="{bar_x}" y="{177 - height}" width="11" height="{height}" rx="2" fill="{color}"/>')
+                lines.append(f'<text x="{bar_x + 5.5}" y="{171 - height}" text-anchor="middle" font-size="11">{val}</text>')
         label = escape(calendar.month_abbr[int(row["month"][5:])])
-        lines.append(f'<text x="{x}" y="175" text-anchor="middle" font-size="14" fill="{muted}">{label}</text>')
+        lines.append(f'<text x="{x}" y="195" text-anchor="middle" font-size="12" fill="{muted}">{label}</text>')
+    lines.extend(("</g>", "</svg>"))
+    return "\n".join(lines) + "\n"
+
+
+def render_languages(languages, theme):
+    _, _, border, _, muted, aqua, plum = DASHBOARD_PALETTE[theme]
+    lines = dashboard_frame("Languages used", "File touches by language across sampled public source and test diffs.", theme)
+    lines.append(f'<text x="17" y="52" font-size="12" fill="{muted}">Top languages by file touches</text>')
+    scale = max((count for _, count in languages), default=1)
+    if not languages:
+        lines.append(f'<text x="17" y="88" font-size="13" fill="{muted}">No language data in the sample.</text>')
+    colors = (aqua, plum, aqua, plum)
+    for index, (name, count) in enumerate(languages):
+        y = 77 + index * 34
+        width = max(2, round(count / scale * 316))
+        lines.extend([
+            f'<text x="17" y="{y}" font-size="13" font-weight="650">{escape(name)}</text>',
+            f'<text x="333" y="{y}" text-anchor="end" font-size="12" fill="{muted}">{count:,}</text>',
+            f'<rect x="17" y="{y + 6}" width="316" height="7" rx="3.5" fill="{border}" opacity=".55"/>',
+            f'<rect x="17" y="{y + 6}" width="{width}" height="7" rx="3.5" fill="{colors[index]}"/>',
+        ])
     lines.extend(("</g>", "</svg>"))
     return "\n".join(lines) + "\n"
 

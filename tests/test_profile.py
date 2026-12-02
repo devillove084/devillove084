@@ -10,7 +10,9 @@ from github_profile.analyzer import analyze
 from github_profile.cli import main
 from github_profile.collector import Collector, file_quality, ignored_commit
 from github_profile.github import BASE, GitHub, save
-from github_profile.renderer import focus_description, read_memo, render_activity, render_focus, replace_regions
+from github_profile.renderer import (
+    focus_description, read_memo, render_activity, render_focus, render_languages, replace_regions, top_languages,
+)
 from github_profile.validator import REGIONS, boundaries, evidence_url, links, validate_svg
 from github_profile.writer import choose, draft, input_id, model_prompt, valid_choices
 
@@ -236,6 +238,16 @@ class RenderingTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_svg(changed)
 
+    def test_language_panel_ranks_identified_languages(self):
+        counts = {"C/C++": 99, "CUDA": 2, "Rust": 14, "Python": 6, "C++": 6, "Shell": 1}
+        languages = top_languages(counts)
+        self.assertEqual(languages, [("Rust", 14), ("C++", 6), ("Python", 6), ("CUDA", 2)])
+        chart = render_languages(languages, "light")
+        validate_svg(chart)
+        self.assertIn(">CUDA</text>", chart)
+        self.assertNotIn("C/C++", chart)
+        validate_svg(render_languages([], "dark"))
+
     def test_cli_dry_run_and_update_are_idempotent(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -250,6 +262,7 @@ class RenderingTests(unittest.TestCase):
                 self.assertEqual(main(["update", "--offline"]), 0)
                 self.assertTrue((root / "assets" / "focus.svg").is_file())
                 self.assertTrue((root / "assets" / "activity-dark.svg").is_file())
+                self.assertTrue((root / "assets" / "languages-dark.svg").is_file())
                 self.assertEqual(main(["check"]), 0)
                 stdout.truncate(0)
                 stdout.seek(0)
