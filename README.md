@@ -2,7 +2,7 @@
 
 I build infrastructure for LLM inference, with an emphasis on how models execute and how accelerators exchange state. My open-source work spans serving runtimes, collective communication, and the storage and transport paths those systems depend on.
 
-<img src="./assets/inference-path.svg" width="720" alt="Inference systems diagram connecting model state, runtime scheduling, and accelerator collectives.">
+<img src="./assets/selected-work.svg" width="720" alt="Selected work by Huanbing. Plait project author: versioned serving groups. Ferrule project author: FP8 weight caching. RTP-LLM upstream contributor: TorchSpec target backend.">
 
 ## Current focus
 
@@ -16,15 +16,11 @@ I build infrastructure for LLM inference, with an emphasis on how models execute
 
 ### [Plait](https://github.com/devillove084/Plait)
 
-<p><img src="./assets/plait.svg" width="720" alt="Plait architecture. A replicated log controls group epochs and decides which accelerator peers may exchange tensors."></p>
-
 I build its Rust runtime for rankless collectives across heterogeneous accelerators, with a replicated log to reconfigure groups.
 
 [Versioned serving groups](https://github.com/devillove084/Plait/pull/2) · [CUDA AllReduce replay](https://github.com/devillove084/Plait/commit/5d458d71c1018d538edfd93bc9bb5928e07b6c50) · [Design report](https://github.com/devillove084/Plait/blob/main/docs/PlaitDesign.pdf)
 
 ### [Ferrule](https://github.com/devillove084/Ferrule)
-
-<p><img src="./assets/ferrule.svg" width="720" alt="Ferrule architecture. The Rust runtime coordinates paged KV state, expert residency, and kernel selection as it executes inference on the GPU."></p>
 
 I develop this Rust-native inference runtime to manage paged KV state, expert residency, and GPU kernel selection.
 

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 212" role="img" aria-labelledby="title description">
+  <title id="title">Selected open-source work by Huanbing</title>
+  <desc id="description">Project author of Plait and Ferrule, and upstream contributor to RTP-LLM.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#17252f"/>
+      <stop offset=".55" stop-color="#141d2a"/>
+      <stop offset="1" stop-color="#1d1d31"/>
+    </linearGradient>
+    <linearGradient id="accent" x2="1" y2="0">
+      <stop stop-color="#70ead1"/>
+      <stop offset=".5" stop-color="#7fb8f1"/>
+      <stop offset="1" stop-color="#c3a3ff"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="719" height="211" rx="12" fill="url(#background)" stroke="#405263"/>
+  <path d="M23 15H697" stroke="url(#accent)" stroke-width="2" stroke-linecap="round"/>
+  <g fill="#aebdcc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" letter-spacing="1">
+    <text x="33" y="49">PROJECT</text>
+    <text x="229" y="49">MY ROLE</text>
+    <text x="462" y="49">SELECTED WORK</text>
+  </g>
+  <g fill="none" stroke="#91a4bd" stroke-opacity=".24">
+    <path d="M23 63H697M23 105H697M23 147H697M23 189H697"/>
+    <path d="M210 70V182M443 70V182" stroke-dasharray="3 5"/>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <g fill="#f5f7ff" font-size="24" font-weight="700">
+      <text x="33" y="92">Plait</text>
+      <text x="33" y="134">Ferrule</text>
+      <text x="33" y="176">RTP-LLM</text>
+    </g>
+    <g font-size="19" font-weight="600">
+      <text x="229" y="91" fill="#82f0d7">Project author</text>
+      <text x="229" y="133" fill="#82f0d7">Project author</text>
+      <text x="229" y="175" fill="#d0b9ff">Upstream contributor</text>
+    </g>
+    <g fill="#e4e9f5" font-size="19">
+      <text x="462" y="91">Versioned serving groups</text>
+      <text x="462" y="133">FP8 weight caching</text>
+      <text x="462" y="175">TorchSpec target backend</text>
+    </g>
+  </g>
+</svg>
