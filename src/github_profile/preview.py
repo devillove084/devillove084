@@ -1,5 +1,7 @@
 """Build a local HTML preview with GitHub-style spacing."""
 
+import re
+
 from .validator import links
 
 CSS = """
@@ -30,10 +32,17 @@ def preview(root, cache, theme):
     readme = (root / "README.md").read_text()
     links(readme, root, {})
     if theme == "dark":
-        readme = readme.replace('src="./assets/activity-light.svg"', 'src="./assets/activity-dark.svg"')
+        for asset in ("activity", "languages"):
+            readme = readme.replace(f'src="./assets/{asset}-light.svg"', f'src="./assets/{asset}-dark.svg"')
     if theme != "auto":
         readme = "\n".join(line for line in readme.splitlines() if '<source media="(prefers-color-scheme:' not in line)
-    article = MarkdownIt("commonmark", {"html": True}).render(readme)
+    markdown = MarkdownIt("commonmark", {"html": True})
+    tokens = markdown.parse(readme)
+    for index, token in enumerate(tokens):
+        if token.type == "heading_open":
+            slug = "-".join(re.findall(r"[\w-]+", tokens[index + 1].content.lower()))
+            token.attrSet("id", slug)
+    article = markdown.renderer.render(tokens, markdown.options, {})
     cache.mkdir(parents=True, exist_ok=True)
     path = cache / "preview.html"
     path.write_text(f"""<!doctype html>

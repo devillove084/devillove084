@@ -25,6 +25,7 @@ The implementation here uses managed regions, an evidence snapshot, and reposito
 
 ## Profile design references
 
+- The centered introduction, statistics cards, and two-column work gallery follow templates 2, 4, and 7 in Beautiful GitHub Profile. The cards render from the repository’s existing public evidence. [Reviewed template collection](https://github.com/sissc0731/beautiful-github-profile/blob/d6653212d01ad3b0b543e41ee01e944f2f4d09c8/README.md)
 - The cover adapts the iridescent gradient, scale pattern, and diagonal sweep from Holographic Foil. The SVGs use the template’s MIT license, recorded in the repository. [Template at the reviewed revision](https://github.com/beydemirfurkan/awesome-github-profile/tree/118ebdcf24265333f52be2ca30c3bba9773ef628/templates/09-avant-garde/holographic-foil) · [License](../licenses/awesome-github-profile-MIT.txt)
 - A personal cover, short introduction, and contact links fit together on the first screen. [Braydon Coyer’s profile](https://github.com/braydoncoyer/braydoncoyer)
 - Self-contained project cards keep their appearance inside GitHub’s Markdown renderer. This profile uses original, linkable cards that wrap on narrow screens. [Profile Signal Kit](https://github.com/saroo98/profile-signal-kit)

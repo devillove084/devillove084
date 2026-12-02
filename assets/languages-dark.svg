@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 350 218" role="img" aria-labelledby="title description">
+<title id="title">Languages used</title>
+<desc id="description">File touches by language across sampled public source and test diffs.</desc>
+<defs><linearGradient id="panel" x2="1" y2="1"><stop stop-color="#141f32"/><stop offset="1" stop-color="#251d36"/></linearGradient></defs>
+<rect x="0.5" y="0.5" width="349" height="209" rx="12" fill="url(#panel)" stroke="#4a4f69"/>
+<g font-family="system-ui, sans-serif" fill="#eff2ff">
+<text x="17" y="31" font-size="18" font-weight="700">Languages used</text>
+<text x="17" y="52" font-size="12" fill="#adb7cd">Top languages by file touches</text>
+<text x="17" y="77" font-size="13" font-weight="650">Rust</text>
+<text x="333" y="77" text-anchor="end" font-size="12" fill="#adb7cd">961</text>
+<rect x="17" y="83" width="316" height="7" rx="3.5" fill="#4a4f69" opacity=".55"/>
+<rect x="17" y="83" width="316" height="7" rx="3.5" fill="#78e4d1"/>
+<text x="17" y="111" font-size="13" font-weight="650">Python</text>
+<text x="333" y="111" text-anchor="end" font-size="12" fill="#adb7cd">270</text>
+<rect x="17" y="117" width="316" height="7" rx="3.5" fill="#4a4f69" opacity=".55"/>
+<rect x="17" y="117" width="89" height="7" rx="3.5" fill="#d0a6ff"/>
+<text x="17" y="145" font-size="13" font-weight="650">C++</text>
+<text x="333" y="145" text-anchor="end" font-size="12" fill="#adb7cd">228</text>
+<rect x="17" y="151" width="316" height="7" rx="3.5" fill="#4a4f69" opacity=".55"/>
+<rect x="17" y="151" width="75" height="7" rx="3.5" fill="#78e4d1"/>
+<text x="17" y="179" font-size="13" font-weight="650">CUDA</text>
+<text x="333" y="179" text-anchor="end" font-size="12" fill="#adb7cd">91</text>
+<rect x="17" y="185" width="316" height="7" rx="3.5" fill="#4a4f69" opacity=".55"/>
+<rect x="17" y="185" width="30" height="7" rx="3.5" fill="#d0a6ff"/>
+</g>
+</svg>
