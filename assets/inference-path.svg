@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 154" role="img" aria-labelledby="title description">
+  <title id="title">Inference systems data path</title>
+  <desc id="description">Model state flows through the runtime to accelerator collectives.</desc>
+  <defs>
+    <linearGradient id="panel" x2="1" y2="1">
+      <stop stop-color="#101f2c"/>
+      <stop offset="1" stop-color="#0e1521"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#90bbb9" stroke-opacity=".12"/>
+    </pattern>
+  </defs>
+  <rect x=".5" y=".5" width="719" height="153" rx="12" fill="url(#panel)" stroke="#39495b"/>
+  <rect x="1" y="1" width="718" height="152" rx="11" fill="url(#grid)"/>
+  <g fill="none" stroke="#5ee0cb" stroke-width="1.5">
+    <path d="M108 57H242L267 35H449L474 57H609" stroke-dasharray="3 5" opacity=".38"/>
+    <path d="M130 57H332M388 57H585"/>
+    <path d="M263 52l6 5-6 5m247-10 6 5-6 5" stroke-width="1.8"/>
+    <path d="M92 45h25v24H92Zm5-5h25v24m5-19v24H102" stroke-linejoin="round"/>
+    <rect x="339" y="40" width="42" height="34" rx="6"/>
+    <path d="M347 63h5l5-11 5 13 5-9h6"/>
+    <path d="M592 48l14 9-14 9m14-9 16-11m-16 11 16 11"/>
+    <circle cx="606" cy="57" r="5" fill="#152431"/>
+    <circle cx="592" cy="48" r="3" fill="#152431"/>
+    <circle cx="592" cy="66" r="3" fill="#152431"/>
+    <circle cx="622" cy="46" r="3" fill="#152431"/>
+    <circle cx="622" cy="68" r="3" fill="#152431"/>
+  </g>
+  <g text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">
+    <g fill="#e8f4f4" font-size="21" font-weight="700">
+      <text x="108" y="105">Model state</text>
+      <text x="360" y="105">Runtime</text>
+      <text x="607" y="105">Collectives</text>
+    </g>
+    <g fill="#a8bbc9" font-size="16">
+      <text x="108" y="129">KV / weights</text>
+      <text x="360" y="129">schedule / execute</text>
+      <text x="607" y="129">topology / transport</text>
+    </g>
+  </g>
+</svg>
