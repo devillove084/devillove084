@@ -1,0 +1,116 @@
+[profile]
+login = "devillove084"
+history_start = "2021-01-01"
+exclude = ["devillove084/devillove084"]
+
+[collection]
+commit_samples_per_repo_month = 4
+
+[display]
+focus_limit = 3
+active_limit = 4
+contribution_limit = 4
+
+# Words classify verified changesets and repository names locally. Descriptions
+# below are reviewed copy, each bound to one public evidence URL.
+[[topic]]
+id = "inference"
+label = "LLM inference runtimes"
+keywords = ["rtp-llm", "ferrule", "vllm", "sglang", "inference", "torchspec", "hidden state", "paged kv"]
+
+[[topic]]
+id = "collectives"
+label = "Accelerator collectives and serving topology"
+keywords = ["plait", "allreduce", "collective", "nccl", "rdma", "peer group"]
+
+[[topic]]
+id = "gpu"
+label = "GPU kernels and execution"
+keywords = ["cuda", "cutlass", "cuda graph", "fp8", "triton", "kernel", "accelerator"]
+
+[[topic]]
+id = "storage"
+label = "Distributed state and storage"
+keywords = ["paimon", "opendal", "astate", "databend", "openraft", "storage", "compaction", "checkpoint", "wal"]
+
+[[topic]]
+id = "tooling"
+label = "Systems tooling and language interop"
+keywords = ["clice", "cxx-async", "compilation cache", "coroutine", "binding", "interop"]
+
+[[topic]]
+id = "training"
+label = "Training data and runtime integration"
+keywords = ["torchspec", "training", "hidden state", "hidden-state", "utran"]
+
+[project."devillove084/Plait"]
+name = "Plait"
+topics = ["collectives"]
+priority = 2
+
+[project."devillove084/Ferrule"]
+name = "Ferrule"
+topics = ["inference"]
+priority = 2
+
+[project."alibaba/rtp-llm"]
+name = "RTP-LLM"
+topics = ["inference"]
+
+[project."inclusionAI/AState"]
+name = "AState"
+topics = ["storage", "training"]
+
+[project."apache/paimon-rust"]
+name = "Apache Paimon Rust"
+topics = ["storage"]
+priority = 2
+
+[project."apache/opendal"]
+name = "Apache OpenDAL"
+topics = ["storage", "tooling"]
+
+[project."pcwalton/cxx-async"]
+name = "cxx-async"
+topics = ["tooling"]
+
+[project."devillove084/cuda-operator-lab"]
+name = "CUDA Operator Lab"
+topics = ["gpu"]
+exploring = true
+
+[[highlight]]
+url = "https://github.com/alibaba/rtp-llm/pull/1526"
+text = "Added hidden-state capture profiling and fixed token budgeting for prefill-only batches."
+
+[[highlight]]
+url = "https://github.com/alibaba/rtp-llm/pull/1312"
+text = "Implemented the TorchSpec target backend for exporting prefill hidden states through the serving runtime."
+
+[[highlight]]
+url = "https://github.com/alibaba/rtp-llm/pull/1662"
+text = "Proposed opt-in asynchronous hidden-state export alongside generation, with request-scoped cancellation."
+
+[[highlight]]
+url = "https://github.com/inclusionAI/AState/pull/3"
+text = "Added UTrans as an RDMA transport backend, with a CMake option for selecting the backend."
+
+[[highlight]]
+url = "https://github.com/apache/paimon-rust/pull/63"
+text = "Implemented the file-index format and its read and write paths."
+
+[[highlight]]
+url = "https://github.com/apache/paimon-rust/pull/51"
+text = "Implemented the base file I/O module using OpenDAL."
+
+[[highlight]]
+url = "https://github.com/apache/opendal/pull/6460"
+text = "Improved the CMake build for the C++ bindings."
+
+[[highlight]]
+url = "https://github.com/pcwalton/cxx-async/pull/20"
+text = "Fixed C++20 build issues in the Rust and C++ coroutine interop library."
+
+[[highlight]]
+url = "https://github.com/clice-io/clice/pull/1107"
+text = "Proposed configurable precompiled-header and module cache budgets, with regression tests."

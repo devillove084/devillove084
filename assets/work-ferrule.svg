@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 350 140" role="img" aria-labelledby="title description">
+  <title id="title">Ferrule</title>
+  <desc id="description">Personal Rust inference runtime with paged KV state and expert residency.</desc>
+  <defs>
+    <linearGradient id="panel" x2="1" y2="1">
+      <stop stop-color="#1e2233"/>
+      <stop offset="1" stop-color="#332b49"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="349" height="131" rx="11" fill="url(#panel)" stroke="#75678b"/>
+  <g fill="none" stroke="#ccb0fc" stroke-linejoin="round" stroke-width="1.6">
+    <path d="m248 62 36-19 36 19-36 19z" opacity=".9"/>
+    <path d="m248 72 36 19 36-19" opacity=".62"/>
+    <path d="m248 82 36 19 36-19" opacity=".4"/>
+    <path d="M284 43v58m-36-39v20m72-20v20" stroke-dasharray="2 4" opacity=".55"/>
+  </g>
+  <circle cx="284" cy="62" r="3" fill="#f0d4ff"/>
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <text x="19" y="29" fill="#d5bfff" font-size="13" font-weight="600">PERSONAL PROJECT</text>
+    <text x="19" y="65" fill="#f8f5ff" font-size="34" font-weight="750" letter-spacing="-.7">Ferrule</text>
+    <text x="19" y="96" fill="#eee6f5" font-size="16">Rust-native inference</text>
+    <text x="19" y="115" fill="#cbbddf" font-size="14">Paged KV state and expert residency</text>
+  </g>
+</svg>

@@ -1,0 +1,132 @@
+name: Update profile
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  schedule:
+    - cron: "23 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build and upload the preview patch without opening a PR
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: profile-${{ github.event_name == 'pull_request' && github.ref || 'refresh' }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.patch.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Test and validate the existing profile
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m unittest discover -s tests -v
+          python -m github_profile.cli check
+      - name: Collect public GitHub activity and render
+        if: github.repository == 'devillove084/devillove084' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        env:
+          PYTHONPATH: src
+          GH_TOKEN: ${{ github.token }}
+          LLM_BASE_URL: ${{ github.event_name != 'pull_request' && secrets.LLM_BASE_URL || '' }}
+          LLM_API_KEY: ${{ github.event_name != 'pull_request' && secrets.LLM_API_KEY || '' }}
+          LLM_MODEL: ${{ github.event_name != 'pull_request' && secrets.LLM_MODEL || '' }}
+        run: python -m github_profile.cli update --writer auto
+      - name: Package the validated change
+        id: patch
+        run: |
+          patch_dir="$RUNNER_TEMP/profile-patch"
+          mkdir -p "$patch_dir"
+          git rev-parse HEAD > "$patch_dir/base"
+          git diff --binary -- README.md assets/activity-dark.svg assets/activity-light.svg > "$patch_dir/changes.patch"
+          if [[ -s "$patch_dir/changes.patch" ]]; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: steps.patch.outputs.changed == 'true'
+        with:
+          name: profile-patch
+          path: ${{ runner.temp }}/profile-patch
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: true
+
+  propose:
+    needs: render
+    if: >-
+      needs.render.outputs.changed == 'true' &&
+      github.repository == 'devillove084/devillove084' &&
+      github.event_name != 'pull_request' &&
+      github.ref_name == github.event.repository.default_branch &&
+      !inputs.dry_run
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: profile-patch
+          path: ${{ runner.temp }}/profile-patch
+      - name: Propose the refresh on an immutable branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          patch_dir="$RUNNER_TEMP/profile-patch"
+          patch="$patch_dir/changes.patch"
+          if [[ "$(git rev-parse HEAD)" != "$(cat "$patch_dir/base")" ]]; then
+            echo "::error::The default branch advanced during rendering. Re-run the workflow against the new head."
+            exit 1
+          fi
+          git apply --index --include=README.md --include=assets/activity-dark.svg --include=assets/activity-light.svg "$patch"
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          read -r digest _ < <(sha256sum "$patch")
+          branch="automation/profile-${digest:0:24}"
+          existing=$(gh pr list --repo "$GITHUB_REPOSITORY" --state all --head "$branch" --base "$BASE_BRANCH" --json url --jq '.[0].url // empty')
+          if [[ -n "$existing" ]]; then
+            echo "A pull request already exists for this patch. $existing"
+            exit 0
+          fi
+          remote=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [[ -n "$remote" ]]; then
+            git fetch origin "refs/heads/$branch"
+            if ! git diff --cached --quiet FETCH_HEAD --; then
+              echo "::error::The existing proposal branch differs from the validated patch."
+              exit 1
+            fi
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git switch -c "$branch"
+            git commit -m "Refresh public profile activity"
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          if ! gh pr create --repo "$GITHUB_REPOSITORY" --head "$branch" --base "$BASE_BRANCH" +            --title "Refresh public profile activity" +            --body "Updates the managed README regions and charts from validated public GitHub evidence."; then
+            echo "::error::Unable to create a PR. Check Settings → Actions → General → Allow GitHub Actions to create and approve pull requests. The update branch and patch are available."
+            exit 1
+          fi

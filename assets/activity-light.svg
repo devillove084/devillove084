@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" role="img" aria-labelledby="title description">
+<title id="title">Public engineering activity</title>
+<desc id="description">Monthly code repositories and authored merged pull requests.</desc>
+<rect x="0.5" y="0.5" width="719" height="189" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<g font-family="ui-monospace, Menlo, Consolas, monospace" fill="#24292f">
+<text x="20" y="29" font-size="17" font-weight="700">Public engineering activity</text>
+<circle cx="25" cy="52" r="4.5" fill="#116c67"/><text x="37" y="57" font-size="13">Code repositories</text>
+<circle cx="207" cy="52" r="4.5" fill="#7c49a5"/><text x="219" y="57" font-size="13">Merged PRs</text>
+<line x1="20" y1="153" x2="700" y2="153" stroke="#d0d7de"/>
+<rect x="53" y="103" width="19" height="50" rx="2" fill="#116c67"/>
+<text x="62.5" y="97" text-anchor="middle" font-size="13">3</text>
+<text x="87.5" y="147" text-anchor="middle" font-size="13">0</text>
+<text x="75" y="175" text-anchor="middle" font-size="14" fill="#4c5867">Jul</text>
+<rect x="167" y="87" width="19" height="66" rx="2" fill="#116c67"/>
+<text x="176.5" y="81" text-anchor="middle" font-size="13">4</text>
+<text x="201.5" y="147" text-anchor="middle" font-size="13">0</text>
+<text x="189" y="175" text-anchor="middle" font-size="14" fill="#4c5867">Aug</text>
+<rect x="281" y="137" width="19" height="16" rx="2" fill="#116c67"/>
+<text x="290.5" y="131" text-anchor="middle" font-size="13">1</text>
+<text x="315.5" y="147" text-anchor="middle" font-size="13">0</text>
+<text x="303" y="175" text-anchor="middle" font-size="14" fill="#4c5867">Sep</text>
+<rect x="395" y="120" width="19" height="33" rx="2" fill="#116c67"/>
+<text x="404.5" y="114" text-anchor="middle" font-size="13">2</text>
+<rect x="420" y="120" width="19" height="33" rx="2" fill="#7c49a5"/>
+<text x="429.5" y="114" text-anchor="middle" font-size="13">2</text>
+<text x="417" y="175" text-anchor="middle" font-size="14" fill="#4c5867">Oct</text>
+<rect x="509" y="120" width="19" height="33" rx="2" fill="#116c67"/>
+<text x="518.5" y="114" text-anchor="middle" font-size="13">2</text>
+<rect x="534" y="120" width="19" height="33" rx="2" fill="#7c49a5"/>
+<text x="543.5" y="114" text-anchor="middle" font-size="13">2</text>
+<text x="531" y="175" text-anchor="middle" font-size="14" fill="#4c5867">Nov</text>
+<rect x="623" y="137" width="19" height="16" rx="2" fill="#116c67"/>
+<text x="632.5" y="131" text-anchor="middle" font-size="13">1</text>
+<text x="657.5" y="147" text-anchor="middle" font-size="13">0</text>
+<text x="645" y="175" text-anchor="middle" font-size="14" fill="#4c5867">Dec</text>
+</g>
+</svg>
