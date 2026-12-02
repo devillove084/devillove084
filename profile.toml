@@ -9,7 +9,6 @@ commit_samples_per_repo_month = 4
 [display]
 focus_limit = 3
 active_limit = 4
-contribution_limit = 4
 
 # Words classify verified changesets and repository names locally. Descriptions
 # below are reviewed copy, each bound to one public evidence URL.

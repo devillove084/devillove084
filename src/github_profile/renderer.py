@@ -5,9 +5,10 @@ import json
 import re
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from textwrap import wrap
 from xml.sax.saxutils import escape
 
-from .validator import boundaries, evidence_url
+from .validator import boundaries
 from .writer import canonical, input_id
 
 MEMO = re.compile(r"^<!-- profile-copy (\{.*\}) -->\r?$", re.MULTILINE)
@@ -17,8 +18,6 @@ ACTIVITY = """<picture>
 </picture>
 
 <sub>Six calendar months of public work. Repositories are counted from sampled diffs and merged PRs. The current month is in progress.</sub>"""
-STATE_LABEL = {"merged": "Merged PR", "open": "Open PR", "closed": "Closed PR"}
-QUALITY_LABEL = {"implementation": "Implementation changes", "test": "Test changes", "build": "Build changes"}
 
 
 def inline(text):
@@ -31,11 +30,8 @@ def dated(value):
 
 
 def read_memo(document, key=None):
-    spans = boundaries(document)
-    for region in ("CURRENT_FOCUS", "RECENT_CONTRIBUTIONS"):
-        marker = MEMO.search(document, *spans[region])
-        if not marker:
-            continue
+    marker = MEMO.search(document, *boundaries(document)["CURRENT_FOCUS"])
+    if marker:
         try:
             result = json.loads(marker[1])
             if isinstance(result, dict) and (key is None or result.get("key") == key):
@@ -65,37 +61,23 @@ def replace_regions(document, regions):
 
 
 def build(root, document, analysis, config, choices, defaults, inputs, selected):
-    focus = {row["id"]: row for row in analysis["focus"]}
-    focus_line = " · ".join(f"[{inline(focus[key]['label'])}]({evidence_url(focus[key]['url'])})" for key in choices["focus"])
-    memo = dict(key=input_id(inputs), selection=choices)
-    if choices["focus"] != defaults["focus"]:
-        focus_line += memo_line(memo)
+    topics = {row["id"]: row for row in analysis["focus"]}
+    focus = [topics[key] for key in choices["focus"]]
+    focus_alt = focus_description(focus)
+    alt_attr = escape(focus_alt, {'"': "&quot;"})
+    focus_line = f'<img src="./assets/focus.svg" width="720" alt="{alt_attr}">'
+    if choices != defaults:
+        focus_line += memo_line(dict(key=input_id(inputs), selection=choices))
 
     active = []
     for project in analysis["projects"]:
         if "Currently Active" not in project["categories"]:
             continue
-        event = project["latest"]
-        label = {"commit": "Code", "release": "Release"}.get(event["kind"])
-        if event["kind"] == "pr":
-            label = STATE_LABEL[event["state"]]
         role = "Personal project" if project["owner"] else "Upstream contribution"
         active.append(
             f"- **[{inline(project['label'])}](https://github.com/{project['name']})**"
-            f" · {role} · [{label}, {dated(event['day'])}]({evidence_url(event['url'])})"
+            f" · {role} · {dated(project['latest']['day'])}"
         )
-    contributions = {event["url"]: event for event in analysis["contributions"]}
-    contributions_lines = []
-    for key in choices["contributions"]:
-        entry = contributions[key]
-        text = inline(entry["text"]) if entry["text"] else QUALITY_LABEL[entry["quality"]] + "."
-        contributions_lines.append(
-            f"- **{inline(entry['label'])}** · {text} "
-            f"[{STATE_LABEL[entry['state']]} #{entry['url'].rsplit('/', 1)[1]}]({evidence_url(entry['url'])})"
-        )
-    contribution_text = "\n".join(contributions_lines) or "No substantial upstream pull requests in the current window."
-    if choices["contributions"] != defaults["contributions"]:
-        contribution_text += memo_line(memo)
     months = analysis["months"]
     alt = "Monthly public activity. " + ". ".join(
         f"{calendar.month_abbr[int(row['month'][5:])]}, "
@@ -104,16 +86,88 @@ def build(root, document, analysis, config, choices, defaults, inputs, selected)
         for row in months
     ) + "."
     regions = {
-        "CURRENT_FOCUS": focus_line or "Current focus is updated from public code activity.",
+        "CURRENT_FOCUS": focus_line,
         "ACTIVE_PROJECTS": "\n".join(active[:config["display"]["active_limit"]]) or "No recent substantial public project activity.",
-        "RECENT_CONTRIBUTIONS": contribution_text,
         "ACTIVITY_OVERVIEW": ACTIVITY.format(alt=alt),
     }
     files = {root / "README.md": replace_regions(document, {name: regions[name] for name in selected})}
+    if "CURRENT_FOCUS" in selected:
+        files[root / "assets" / "focus.svg"] = render_focus(focus, focus_alt)
     if "ACTIVITY_OVERVIEW" in selected:
         for theme in ("light", "dark"):
             files[root / "assets" / f"activity-{theme}.svg"] = render_activity(months, theme)
     return files
+
+
+def focus_description(focus):
+    if not focus:
+        return "Current engineering focus will appear after substantial public work."
+    parts = []
+    for item in focus:
+        projects = ", ".join(source["label"] for source in item["sources"])
+        parts.append(f"{item['label']} from work in {projects}")
+    return "Current engineering focus. " + ". ".join(parts) + "."
+
+
+def render_focus(focus, description):
+    projects = {source["name"]: source["label"] for topic in focus for source in topic["sources"]}
+    height = 54 + 56 * max(1, len(focus), len(projects))
+    colors = ("#86efce", "#a9c5ff", "#deb7f6", "#ffc58b")
+    lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 {height}" role="img" aria-labelledby="title description">',
+        '<title id="title">Engineering focus and public projects</title>',
+        f'<desc id="description">{escape(description)}</desc>',
+        '<defs>',
+        '<linearGradient id="panel" x2="1" y2="1">',
+        '<stop stop-color="#101c27"/><stop offset=".55" stop-color="#15232f"/><stop offset="1" stop-color="#211d33"/>',
+        '</linearGradient>',
+        '<pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">',
+        '<circle cx="2" cy="2" r=".7" fill="#badcf2" opacity=".25"/>',
+        '</pattern>',
+        '</defs>',
+        f'<rect x=".5" y=".5" width="719" height="{height - 1}" rx="12" fill="url(#panel)" stroke="#46556b"/>',
+        f'<rect x="328" y="24" width="177" height="{height - 48}" fill="url(#grid)"/>',
+        '<g font-family="system-ui, sans-serif">',
+    ]
+    if not focus:
+        lines.append(f'<text x="28" y="60" fill="#c9d6e3" font-size="19">{escape(description)}</text>')
+    else:
+        lines.extend([
+            '<g fill="#a4b7cb" font-family="ui-monospace, Menlo, monospace" font-size="15" letter-spacing="1">',
+            '<text x="25" y="30">WORK AREAS</text>',
+            '<text x="528" y="30">PUBLIC PROJECTS</text>',
+            '</g>',
+        ])
+        project_positions = {
+            name: row_center(index, len(projects), height) for index, name in enumerate(projects)
+        }
+        for index, item in enumerate(focus):
+            y = row_center(index, len(focus), height)
+            color = colors[index % len(colors)]
+            start_x = 301
+            for source in item["sources"]:
+                target_y = project_positions[source["name"]]
+                path = f"M{start_x} {y}C383 {y} 431 {target_y} 516 {target_y}"
+                lines.append(f'<path d="{path}" fill="none" stroke="{color}" stroke-width="8" opacity=".09"/>')
+                lines.append(f'<path d="{path}" fill="none" stroke="{color}" stroke-width="1.8" opacity=".82"/>')
+            lines.append(f'<rect x="25" y="{y - 23}" width="276" height="46" rx="8" fill="#172736" stroke="#3d5165"/>')
+            lines.append(f'<circle cx="43" cy="{y}" r="4" fill="{color}"/>')
+            label = wrap(item["label"], width=24, max_lines=2, placeholder="…")
+            for line_number, text in enumerate(label):
+                baseline = y + 6 if len(label) == 1 else y - 3 + line_number * 19
+                lines.append(f'<text x="57" y="{baseline}" fill="#f2f6ff" font-size="19" font-weight="650">{escape(text)}</text>')
+        for name, y in project_positions.items():
+            label = projects[name].rsplit("/", 1)[-1]
+            if len(label) > 16:
+                label = label[:15] + "…"
+            lines.append(f'<circle cx="516" cy="{y}" r="4" fill="#d0d9f0"/>')
+            lines.append(f'<rect x="528" y="{y - 19}" width="167" height="38" rx="8" fill="#20293b" stroke="#4f5872"/>')
+            lines.append(f'<text x="541" y="{y + 6}" fill="#eef3ff" font-size="18" font-weight="650">{escape(label)}</text>')
+    return "\n".join([*lines, "</g>", "</svg>"]) + "\n"
+
+
+def row_center(index, count, height):
+    return 43 + (2 * index + 1) * (height - 52) // (2 * count)
 
 
 def render_activity(months, theme):
