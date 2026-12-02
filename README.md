@@ -1,5 +1,8 @@
 <h1>
-  <img src="./assets/huanbing.svg" width="720" alt="Huanbing. LLM inference and systems infrastructure.">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/huanbing.svg">
+    <img src="./assets/huanbing-still.svg" width="720" alt="Huanbing. LLM inference systems and AI infrastructure.">
+  </picture>
 </h1>
 
 I build infrastructure for LLM inference, with an emphasis on how models execute and how accelerators exchange state. My open-source work spans serving runtimes, collective communication, and the storage and transport paths those systems depend on.
