@@ -222,6 +222,20 @@ class RenderingTests(unittest.TestCase):
         self.assertNotIn(PR_URL, svg)
         validate_svg(render_focus([], focus_description([])))
 
+    def test_svg_motion_allows_only_supported_local_attributes(self):
+        svg = (
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200">'
+            '<title>Cover</title><rect>'
+            '<animate attributeName="x" values="-100;800" dur="7s" repeatCount="indefinite"/>'
+            '</rect></svg>'
+        )
+        validate_svg(svg)
+        for changed in (svg.replace('attributeName="x"', 'attributeName="href"'),
+                        svg.replace('dur="7s"', 'dur="7s" begin="click"'),
+                        svg.replace("-100;800", "-100;url(https://example.com)")):
+            with self.assertRaises(ValueError):
+                validate_svg(changed)
+
     def test_cli_dry_run_and_update_are_idempotent(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

@@ -32,7 +32,7 @@ def preview(root, cache, theme):
     if theme == "dark":
         readme = readme.replace('src="./assets/activity-light.svg"', 'src="./assets/activity-dark.svg"')
     if theme != "auto":
-        readme = "\n".join(line for line in readme.splitlines() if "<source media=" not in line)
+        readme = "\n".join(line for line in readme.splitlines() if '<source media="(prefers-color-scheme:' not in line)
     article = MarkdownIt("commonmark", {"html": True}).render(readme)
     cache.mkdir(parents=True, exist_ok=True)
     path = cache / "preview.html"

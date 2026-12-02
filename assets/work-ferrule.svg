@@ -3,11 +3,15 @@
   <desc id="description">Personal Rust inference runtime with paged KV state and expert residency.</desc>
   <defs>
     <linearGradient id="panel" x2="1" y2="1">
-      <stop stop-color="#1e2233"/>
-      <stop offset="1" stop-color="#332b49"/>
+      <stop stop-color="#231b37"/>
+      <stop offset="1" stop-color="#47294c"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="1" y2="1">
+      <stop stop-color="#ac98f3"/>
+      <stop offset="1" stop-color="#e07db6"/>
     </linearGradient>
   </defs>
-  <rect x=".5" y=".5" width="349" height="131" rx="11" fill="url(#panel)" stroke="#75678b"/>
+  <rect x=".6" y=".6" width="348.8" height="130.8" rx="11" fill="url(#panel)" stroke="url(#edge)" stroke-width="1.2"/>
   <g fill="none" stroke="#ccb0fc" stroke-linejoin="round" stroke-width="1.6">
     <path d="m248 62 36-19 36 19-36 19z" opacity=".9"/>
     <path d="m248 72 36 19 36-19" opacity=".62"/>

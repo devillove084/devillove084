@@ -17,7 +17,13 @@ EVIDENCE = re.compile(
 LINK = re.compile(r"\[[^\n]*?\]\(([^\s()]+)\)|\b(?:src|srcset|href)=\"([^\s\"]+)\"")
 SVG_NS = "{http://www.w3.org/2000/svg}"
 SVG_TAGS = {"svg", "title", "desc", "g", "path", "rect", "line", "circle", "text", "tspan",
-            "defs", "linearGradient", "stop", "polyline", "pattern"}
+            "defs", "linearGradient", "radialGradient", "stop", "polyline", "pattern", "clipPath", "animate"}
+SVG_ANIMATIONS = {
+    "stop-color": ("stop", re.compile(r"#[a-fA-F0-9]{6}")),
+    "cx": ("radialGradient", re.compile(r"0?\.\d+|[01]")),
+    "cy": ("radialGradient", re.compile(r"0?\.\d+|[01]")),
+    "x": ("rect", re.compile(r"-?\d+(?:\.\d+)?")),
+}
 
 
 def boundaries(document):
@@ -42,7 +48,7 @@ def evidence_url(url):
 
 
 def validate_svg(content):
-    if "<!" in content:
+    if "<!" in content or "<?" in content:
         raise ValueError("SVG declarations and entities are disallowed")
     root = ElementTree.fromstring(content)
     if root.tag != SVG_NS + "svg" or "viewBox" not in root.attrib or root.find(SVG_NS + "title") is None:
@@ -55,6 +61,21 @@ def validate_svg(content):
             raise ValueError("SVG contains an executable or external reference")
         if any("url(" in val and not re.fullmatch(r"url\(#[A-Za-z0-9_-]+\)", val) for val in element.attrib.values()):
             raise ValueError("SVG contains an external reference")
+        for animation in element.findall(SVG_NS + "animate"):
+            validate_animation(element, animation)
+
+
+def validate_animation(parent, element):
+    attrs = element.attrib
+    target = SVG_ANIMATIONS.get(attrs.get("attributeName"))
+    if (target is None or parent.tag != SVG_NS + target[0]
+            or set(attrs) != {"attributeName", "values", "dur", "repeatCount"}
+            or not re.fullmatch(r"[1-9]\d?s", attrs["dur"])
+            or attrs["repeatCount"] != "indefinite"):
+        raise ValueError("Unsupported SVG animation")
+    values = attrs["values"].split(";")
+    if len(values) < 2 or any(not value or not target[1].fullmatch(value) for value in values):
+        raise ValueError("Invalid SVG animation values")
 
 
 def links(document, root, pending):

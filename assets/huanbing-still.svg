@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 396" role="img" aria-labelledby="title description">
+  <title id="title">Huanbing</title>
+  <desc id="description">LLM inference systems and AI infrastructure</desc>
+  <defs>
+    <linearGradient id="hf-foil" x2="1" y2="1">
+      <stop offset="0" stop-color="#67e8f9"/>
+      <stop offset=".35" stop-color="#a78bfa"/>
+      <stop offset=".65" stop-color="#f472b6"/>
+      <stop offset="1" stop-color="#fcd34d"/>
+    </linearGradient>
+    <radialGradient id="hf-orb" cx=".73" cy=".28" r=".68">
+      <stop offset="0" stop-color="#f4eeff" stop-opacity=".52"/>
+      <stop offset=".45" stop-color="#e8e1ff" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hf-scales" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0,18 Q9,4 18,18 Q27,32 36,18 Q27,4 18,18 Q9,32 0,18" fill="none" stroke="#ffffff" stroke-width=".65" opacity=".2"/>
+      <circle cx="18" cy="18" r=".65" fill="#ffffff" opacity=".3"/>
+    </pattern>
+    <linearGradient id="hf-shade" x2="1" y2="0">
+      <stop offset="0" stop-color="#070b20" stop-opacity=".98"/>
+      <stop offset=".46" stop-color="#0b112b" stop-opacity=".77"/>
+      <stop offset=".74" stop-color="#131831" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#131831" stop-opacity=".08"/>
+    </linearGradient>
+    <clipPath id="hf-clip">
+      <rect x="3" y="3" width="1194" height="390" rx="25"/>
+    </clipPath>
+  </defs>
+  <rect x="3" y="3" width="1194" height="390" rx="25" fill="#10142d"/>
+  <g clip-path="url(#hf-clip)">
+    <rect width="1200" height="396" fill="url(#hf-foil)" opacity=".62"/>
+    <rect width="1200" height="396" fill="url(#hf-orb)"/>
+    <rect width="1200" height="396" fill="url(#hf-scales)"/>
+    <rect width="1200" height="396" fill="url(#hf-shade)"/>
+    <rect x="797" y="69" width="324" height="258" rx="23" fill="#15182d" opacity=".36"/>
+    <rect x="797" y="69" width="324" height="258" rx="23" fill="url(#hf-scales)" stroke="#e8e1ff" stroke-opacity=".42"/>
+    <path d="M834 91h27m-47 21V91h20m257 214h-27m47-21v21h-20" fill="none" stroke="#f8ecfc" stroke-width="2" opacity=".55"/>
+    <text x="959" y="236" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="142" font-weight="700" letter-spacing="-11" fill="#fff0e9">HB</text>
+    <text x="76" y="111" fill="#a2ecf6" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="25">@devillove084</text>
+    <text x="69" y="220" fill="#faf6ff" font-family="system-ui, sans-serif" font-size="112" font-weight="800" letter-spacing="-6">Huanbing</text>
+    <text x="76" y="280" fill="#e4e5fc" font-family="system-ui, sans-serif" font-size="32" font-weight="550">LLM inference systems</text>
+    <text x="76" y="318" fill="#c2c9e3" font-family="system-ui, sans-serif" font-size="29">AI infrastructure</text>
+  </g>
+  <rect x="3" y="3" width="1194" height="390" rx="25" fill="none" stroke="url(#hf-foil)" stroke-width="3"/>
+</svg>
