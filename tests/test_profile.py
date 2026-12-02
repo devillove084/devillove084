@@ -13,6 +13,7 @@ from github_profile.github import BASE, GitHub, save
 from github_profile.renderer import (
     focus_description, read_memo, render_activity, render_focus, render_languages, replace_regions, top_languages,
 )
+from github_profile.sketch import font_rule
 from github_profile.validator import REGIONS, boundaries, evidence_url, links, validate_svg
 from github_profile.writer import choose, draft, input_id, model_prompt, valid_choices
 
@@ -220,21 +221,16 @@ class RenderingTests(unittest.TestCase):
         svg = render_focus(rows, focus_description(rows))
         validate_svg(svg)
         self.assertEqual(svg.count(">Rust &amp; CUDA</text>"), 1)
-        self.assertEqual(svg.count('stroke-width="1.8"'), 2)
+        self.assertEqual(svg.count('stroke-width="1.35"'), 2)
         self.assertNotIn(PR_URL, svg)
         validate_svg(render_focus([], focus_description([])))
 
-    def test_svg_motion_allows_only_supported_local_attributes(self):
-        svg = (
-            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200">'
-            '<title>Cover</title><rect>'
-            '<animate attributeName="x" values="-100;800" dur="7s" repeatCount="indefinite"/>'
-            '</rect></svg>'
-        )
+    def test_svg_allows_only_the_bundled_font_in_styles(self):
+        svg = render_languages([], "light")
         validate_svg(svg)
-        for changed in (svg.replace('attributeName="x"', 'attributeName="href"'),
-                        svg.replace('dur="7s"', 'dur="7s" begin="click"'),
-                        svg.replace("-100;800", "-100;url(https://example.com)")):
+        for changed in (svg.replace(font_rule(), "@import url(https://example.com);"),
+                        svg.replace("<style>", '<style onload="alert(1)">'),
+                        svg.replace("</svg>", "<animate/></svg>")):
             with self.assertRaises(ValueError):
                 validate_svg(changed)
 
@@ -261,6 +257,7 @@ class RenderingTests(unittest.TestCase):
                 self.assertNotIn(PR_URL, stdout.getvalue())
                 self.assertEqual(main(["update", "--offline"]), 0)
                 self.assertTrue((root / "assets" / "focus.svg").is_file())
+                self.assertTrue((root / "assets" / "focus-dark.svg").is_file())
                 self.assertTrue((root / "assets" / "activity-dark.svg").is_file())
                 self.assertTrue((root / "assets" / "languages-dark.svg").is_file())
                 self.assertEqual(main(["check"]), 0)

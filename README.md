@@ -1,7 +1,7 @@
 <h1 align="center">
   <picture>
-    <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/huanbing.svg">
-    <img src="./assets/huanbing-still.svg" width="720" alt="Huanbing. LLM inference systems and AI infrastructure.">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/huanbing-dark.svg">
+    <img src="./assets/huanbing.svg" width="720" alt="Huanbing. LLM inference systems and AI infrastructure.">
   </picture>
 </h1>
 
@@ -16,8 +16,18 @@
 ## Selected projects
 
 <p align="center">
-  <a href="https://github.com/devillove084/Plait"><img src="./assets/work-plait.svg" width="350" alt="Plait, a personal project. Versioned accelerator groups and rankless collectives."></a>
-  <a href="https://github.com/devillove084/Ferrule"><img src="./assets/work-ferrule.svg" width="350" alt="Ferrule, a personal project. Rust inference with paged KV state and expert residency."></a>
+  <a href="https://github.com/devillove084/Plait">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/work-plait-dark.svg">
+      <img src="./assets/work-plait.svg" width="350" alt="Plait, a personal project. Versioned accelerator groups and rankless collectives.">
+    </picture>
+  </a>
+  <a href="https://github.com/devillove084/Ferrule">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/work-ferrule-dark.svg">
+      <img src="./assets/work-ferrule.svg" width="350" alt="Ferrule, a personal project. Rust inference with paged KV state and expert residency.">
+    </picture>
+  </a>
 </p>
 
 **Plait** · I implemented versioned group reconfiguration and local CUDA AllReduce replay in the Rust runtime. [CUDA replay](https://github.com/devillove084/Plait/commit/5d458d71c1018d538edfd93bc9bb5928e07b6c50) · [Design report](https://github.com/devillove084/Plait/blob/main/docs/PlaitDesign.pdf)
@@ -28,7 +38,12 @@
 
 <!-- PROFILE:CURRENT_FOCUS:START -->
 
-<p align="center"><img src="./assets/focus.svg" width="720" alt="Current engineering focus. Accelerator collectives and serving topology from work in Plait. LLM inference runtimes from work in RTP-LLM, Ferrule. Training data and runtime integration from work in RTP-LLM."></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-dark.svg">
+    <img src="./assets/focus.svg" alt="Current engineering focus. Accelerator collectives and serving topology from work in Plait. LLM inference runtimes from work in RTP-LLM, Ferrule. Training data and runtime integration from work in RTP-LLM." width="720">
+  </picture>
+</p>
 
 <!-- PROFILE:CURRENT_FOCUS:END -->
 

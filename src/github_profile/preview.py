@@ -32,8 +32,10 @@ def preview(root, cache, theme):
     readme = (root / "README.md").read_text()
     links(readme, root, {})
     if theme == "dark":
-        for asset in ("activity", "languages"):
-            readme = readme.replace(f'src="./assets/{asset}-light.svg"', f'src="./assets/{asset}-dark.svg"')
+        readme = re.sub(
+            r'(<source media="\(prefers-color-scheme: dark\)" srcset="([^"]+)">\s*<img src=")[^"]+',
+            r"\g<1>\g<2>", readme,
+        )
     if theme != "auto":
         readme = "\n".join(line for line in readme.splitlines() if '<source media="(prefers-color-scheme:' not in line)
     markdown = MarkdownIt("commonmark", {"html": True})
