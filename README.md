@@ -10,7 +10,26 @@
 </p>
 
 <p align="center">
-  <a href="#selected-projects">Projects</a> · <a href="#current-focus">Focus</a> · <a href="#activity-overview">Activity</a> · <a href="https://devillove084.xyz/">Notes</a> · <a href="mailto:luhuanbing084@gmail.com">Email</a>
+  <a href="#selected-projects"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/nav/projects-dark.svg">
+    <img src="./assets/nav/projects.svg" width="78" height="24" alt="Projects">
+  </picture></a>
+  <a href="#current-focus"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/nav/focus-dark.svg">
+    <img src="./assets/nav/focus.svg" width="62" height="24" alt="Focus">
+  </picture></a>
+  <a href="#activity-overview"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/nav/activity-dark.svg">
+    <img src="./assets/nav/activity.svg" width="74" height="24" alt="Activity">
+  </picture></a>
+  <a href="https://devillove084.xyz/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/nav/notes-dark.svg">
+    <img src="./assets/nav/notes.svg" width="62" height="24" alt="Notes">
+  </picture></a>
+  <a href="mailto:luhuanbing084@gmail.com"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/nav/email-dark.svg">
+    <img src="./assets/nav/email.svg" width="56" height="24" alt="Email">
+  </picture></a>
 </p>
 
 ## Selected projects
