@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 216" role="img" aria-labelledby="title description">
+  <title id="title">Huanbing</title>
+  <desc id="description">LLM inference and systems infrastructure</desc>
+  <defs>
+    <linearGradient id="field" x2="1" y2="1">
+      <stop stop-color="#111a26"/>
+      <stop offset=".58" stop-color="#151f2d"/>
+      <stop offset="1" stop-color="#223349"/>
+    </linearGradient>
+    <linearGradient id="lines" x2="1" y2="1">
+      <stop stop-color="#bdeaf5"/>
+      <stop offset=".49" stop-color="#7ee8ca"/>
+      <stop offset="1" stop-color="#9d91ff"/>
+    </linearGradient>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".65" fill="#b7d5ed" opacity=".2"/>
+    </pattern>
+  </defs>
+  <rect x=".5" y=".5" width="719" height="215" rx="15" fill="url(#field)" stroke="#46556a"/>
+  <path d="M380 23h302v168H380z" fill="url(#dots)"/>
+  <g fill="none" stroke="url(#lines)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+    <path d="M389 149 452 113l55 32 71-40 113 65" opacity=".17"/>
+    <path d="M389 140 452 104l55 32 71-40 113 65" opacity=".24"/>
+    <path d="M389 131 452 95l55 32 71-40 113 65" opacity=".33"/>
+    <path d="M389 122 452 86l55 32 71-40 113 65" opacity=".46"/>
+    <path d="M389 113 452 77l55 32 71-40 113 65" opacity=".62"/>
+    <path d="M389 104 452 68l55 32 71-40 113 65" opacity=".76"/>
+    <path d="M389 95 452 59l55 32 71-40 113 65"/>
+    <path d="m435 164 101-59 48 27 89-52" opacity=".24"/>
+    <path d="m435 173 101-59 48 27 89-52" opacity=".32"/>
+    <path d="m435 182 101-59 48 27 89-52" opacity=".48"/>
+    <path d="m435 191 101-59 48 27 89-52" opacity=".68"/>
+    <path d="M452 59v54m55-22v54m71-94v54" stroke-dasharray="2 5" opacity=".75"/>
+  </g>
+  <g fill="#e7fff8">
+    <circle cx="452" cy="59" r="3"/>
+    <circle cx="507" cy="91" r="3"/>
+    <circle cx="578" cy="51" r="3"/>
+    <circle cx="584" cy="159" r="2"/>
+  </g>
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <text x="34" y="109" fill="#f4f8fd" font-size="62" font-weight="750" letter-spacing="-3">Huanbing</text>
+    <text x="37" y="151" fill="#9be9d4" font-size="20" font-weight="550">LLM inference</text>
+    <text x="37" y="177" fill="#bccbdb" font-size="20">Systems infrastructure</text>
+  </g>
+</svg>

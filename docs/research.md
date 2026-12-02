@@ -23,6 +23,12 @@ The broader inventory contained 60 PRs, 46 issues, and 15 submitted reviews. The
 
 The implementation here uses managed regions, an evidence snapshot, and repository-hosted SVGs. Source files were inspected without installing or running the reviewed projects. The collector and renderer are Python standard-library code, with a Markdown renderer available as a preview-only extra.
 
+## Profile design references
+
+- A personal cover, short introduction, and contact links fit together on the first screen. [Braydon Coyer’s profile](https://github.com/braydoncoyer/braydoncoyer)
+- Self-contained project cards keep their appearance inside GitHub’s Markdown renderer. This profile uses original, linkable cards that wrap on narrow screens. [Profile Signal Kit](https://github.com/saroo98/profile-signal-kit)
+- Each recent update links directly to its source. This profile applies the same pattern to individual contributions. [Simon Willison’s profile](https://github.com/simonw/simonw)
+
 ## Why these projects appear
 
 | Project | Public evidence and editorial decision |

@@ -1,8 +1,10 @@
-# Huanbing
+<h1>
+  <img src="./assets/huanbing.svg" width="720" alt="Huanbing. LLM inference and systems infrastructure.">
+</h1>
 
 I build infrastructure for LLM inference, with an emphasis on how models execute and how accelerators exchange state. My open-source work spans serving runtimes, collective communication, and the storage and transport paths those systems depend on.
 
-<img src="./assets/selected-work.svg" width="720" alt="Selected work by Huanbing. Plait project author: versioned serving groups. Ferrule project author: FP8 weight caching. RTP-LLM upstream contributor: TorchSpec target backend.">
+[Notes](https://devillove084.xyz/) · [Email](mailto:luhuanbing084@gmail.com)
 
 ## Current focus
 
@@ -14,17 +16,14 @@ I build infrastructure for LLM inference, with an emphasis on how models execute
 
 ## Selected projects
 
-### [Plait](https://github.com/devillove084/Plait)
+<p>
+  <a href="https://github.com/devillove084/Plait"><img src="./assets/work-plait.svg" width="350" alt="Plait, a personal project. Versioned accelerator groups and rankless collectives."></a>
+  <a href="https://github.com/devillove084/Ferrule"><img src="./assets/work-ferrule.svg" width="350" alt="Ferrule, a personal project. Rust inference with paged KV state and expert residency."></a>
+</p>
 
-I build its Rust runtime for rankless collectives across heterogeneous accelerators, with a replicated log to reconfigure groups.
+**Plait** · I implemented versioned group reconfiguration and local CUDA AllReduce replay in the Rust runtime. [Serving groups](https://github.com/devillove084/Plait/pull/2) · [CUDA replay](https://github.com/devillove084/Plait/commit/5d458d71c1018d538edfd93bc9bb5928e07b6c50) · [Design report](https://github.com/devillove084/Plait/blob/main/docs/PlaitDesign.pdf)
 
-[Versioned serving groups](https://github.com/devillove084/Plait/pull/2) · [CUDA AllReduce replay](https://github.com/devillove084/Plait/commit/5d458d71c1018d538edfd93bc9bb5928e07b6c50) · [Design report](https://github.com/devillove084/Plait/blob/main/docs/PlaitDesign.pdf)
-
-### [Ferrule](https://github.com/devillove084/Ferrule)
-
-I develop this Rust-native inference runtime to manage paged KV state, expert residency, and GPU kernel selection.
-
-[Runtime design](https://github.com/devillove084/Ferrule#why-ferrule) · [Decoded FP8 weight caching](https://github.com/devillove084/Ferrule/commit/e0f347d527689a3425f3fd2f2e6095f00789d55b)
+**Ferrule** · I added a decoded FP8 weight cache so the CUDA linear path can reuse prepared weights. [FP8 cache commit](https://github.com/devillove084/Ferrule/commit/e0f347d527689a3425f3fd2f2e6095f00789d55b) · [Runtime design](https://github.com/devillove084/Ferrule#why-ferrule)
 
 ## Open-source contributions
 
@@ -37,7 +36,14 @@ I develop this Rust-native inference runtime to manage paged KV state, expert re
 
 <!-- PROFILE:RECENT_CONTRIBUTIONS:END -->
 
-Earlier upstream work includes [file I/O](https://github.com/apache/paimon-rust/pull/51) and the [file-index format](https://github.com/apache/paimon-rust/pull/63) in Apache Paimon Rust, [C++ binding build improvements](https://github.com/apache/opendal/pull/6460) in Apache OpenDAL, and [C++20 coroutine interoperability fixes](https://github.com/pcwalton/cxx-async/pull/20) in cxx-async.
+<details>
+<summary>Earlier upstream work</summary>
+
+- Apache Paimon Rust · [Base file I/O](https://github.com/apache/paimon-rust/pull/51) and [the file-index format](https://github.com/apache/paimon-rust/pull/63)
+- Apache OpenDAL · [C++ binding build improvements](https://github.com/apache/opendal/pull/6460)
+- cxx-async · [C++20 coroutine interoperability fixes](https://github.com/pcwalton/cxx-async/pull/20)
+
+</details>
 
 ## Recently active
 
@@ -66,4 +72,4 @@ Accelerator placement and reconfiguration, KV-cache and expert residency, and mo
 
 <!-- PROFILE:ACTIVITY_OVERVIEW:END -->
 
-[Notes](https://devillove084.xyz/) · [Email](mailto:luhuanbing084@gmail.com) · [How this profile updates](./docs/profile.md)
+[How this profile updates](./docs/profile.md)
