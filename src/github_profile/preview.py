@@ -47,6 +47,8 @@ def preview(root, cache, theme):
     article = markdown.renderer.render(tokens, markdown.options, {})
     cache.mkdir(parents=True, exist_ok=True)
     path = cache / "preview.html"
+    # The asset base otherwise makes fragment links open the repository directory.
+    article = article.replace(' href="#', f' href="{path.resolve().as_uri()}#')
     path.write_text(f"""<!doctype html>
 <html lang="en" data-theme="{theme}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
