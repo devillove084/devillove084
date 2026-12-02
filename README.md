@@ -10,7 +10,7 @@ I build infrastructure for LLM inference, with an emphasis on how models execute
 
 <!-- PROFILE:CURRENT_FOCUS:START -->
 
-[Accelerator collectives and serving topology](https://github.com/devillove084/Plait/pull/2) · [LLM inference runtimes](https://github.com/alibaba/rtp-llm/pull/1526) · [Training data and runtime integration](https://github.com/alibaba/rtp-llm/pull/1312)
+<img src="./assets/focus.svg" width="720" alt="Current engineering focus. Accelerator collectives and serving topology from work in Plait. LLM inference runtimes from work in RTP-LLM, Ferrule. Training data and runtime integration from work in RTP-LLM.">
 
 <!-- PROFILE:CURRENT_FOCUS:END -->
 
@@ -21,37 +21,17 @@ I build infrastructure for LLM inference, with an emphasis on how models execute
   <a href="https://github.com/devillove084/Ferrule"><img src="./assets/work-ferrule.svg" width="350" alt="Ferrule, a personal project. Rust inference with paged KV state and expert residency."></a>
 </p>
 
-**Plait** · I implemented versioned group reconfiguration and local CUDA AllReduce replay in the Rust runtime. [Serving groups](https://github.com/devillove084/Plait/pull/2) · [CUDA replay](https://github.com/devillove084/Plait/commit/5d458d71c1018d538edfd93bc9bb5928e07b6c50) · [Design report](https://github.com/devillove084/Plait/blob/main/docs/PlaitDesign.pdf)
+**Plait** · I implemented versioned group reconfiguration and local CUDA AllReduce replay in the Rust runtime. [CUDA replay](https://github.com/devillove084/Plait/commit/5d458d71c1018d538edfd93bc9bb5928e07b6c50) · [Design report](https://github.com/devillove084/Plait/blob/main/docs/PlaitDesign.pdf)
 
 **Ferrule** · I added a decoded FP8 weight cache so the CUDA linear path can reuse prepared weights. [FP8 cache commit](https://github.com/devillove084/Ferrule/commit/e0f347d527689a3425f3fd2f2e6095f00789d55b) · [Runtime design](https://github.com/devillove084/Ferrule#why-ferrule)
-
-## Open-source contributions
-
-<!-- PROFILE:RECENT_CONTRIBUTIONS:START -->
-
-- **RTP-LLM** · Added hidden-state capture profiling and fixed token budgeting for prefill-only batches. [Merged PR #1526](https://github.com/alibaba/rtp-llm/pull/1526)
-- **RTP-LLM** · Implemented the TorchSpec target backend for exporting prefill hidden states through the serving runtime. [Merged PR #1312](https://github.com/alibaba/rtp-llm/pull/1312)
-- **AState** · Added UTrans as an RDMA transport backend, with a CMake option for selecting the backend. [Merged PR #3](https://github.com/inclusionAI/AState/pull/3)
-- **RTP-LLM** · Proposed opt-in asynchronous hidden-state export alongside generation, with request-scoped cancellation. [Open PR #1662](https://github.com/alibaba/rtp-llm/pull/1662)
-
-<!-- PROFILE:RECENT_CONTRIBUTIONS:END -->
-
-<details>
-<summary>Earlier upstream work</summary>
-
-- Apache Paimon Rust · [Base file I/O](https://github.com/apache/paimon-rust/pull/51) and [the file-index format](https://github.com/apache/paimon-rust/pull/63)
-- Apache OpenDAL · [C++ binding build improvements](https://github.com/apache/opendal/pull/6460)
-- cxx-async · [C++20 coroutine interoperability fixes](https://github.com/pcwalton/cxx-async/pull/20)
-
-</details>
 
 ## Recently active
 
 <!-- PROFILE:ACTIVE_PROJECTS:START -->
 
-- **[Plait](https://github.com/devillove084/Plait)** · Personal project · [Code, Dec 2026](https://github.com/devillove084/Plait/commit/fabd83ac97e8326d861c0d7707e17697743e991c)
-- **[RTP-LLM](https://github.com/alibaba/rtp-llm)** · Upstream contribution · [Open PR, Nov 2026](https://github.com/alibaba/rtp-llm/pull/1662)
-- **[Ferrule](https://github.com/devillove084/Ferrule)** · Personal project · [Code, Oct 2026](https://github.com/devillove084/Ferrule/commit/e0f347d527689a3425f3fd2f2e6095f00789d55b)
+- **[Plait](https://github.com/devillove084/Plait)** · Personal project · Dec 2026
+- **[RTP-LLM](https://github.com/alibaba/rtp-llm)** · Upstream contribution · Nov 2026
+- **[Ferrule](https://github.com/devillove084/Ferrule)** · Personal project · Oct 2026
 
 <!-- PROFILE:ACTIVE_PROJECTS:END -->
 
@@ -72,4 +52,4 @@ Accelerator placement and reconfiguration, KV-cache and expert residency, and mo
 
 <!-- PROFILE:ACTIVITY_OVERVIEW:END -->
 
-[How this profile updates](./docs/profile.md)
+[Public work and sources](./docs/research.md) · [How this profile updates](./docs/profile.md)

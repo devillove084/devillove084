@@ -10,7 +10,7 @@ from github_profile.analyzer import analyze
 from github_profile.cli import main
 from github_profile.collector import Collector, file_quality, ignored_commit
 from github_profile.github import BASE, GitHub, save
-from github_profile.renderer import read_memo, render_activity, replace_regions
+from github_profile.renderer import focus_description, read_memo, render_activity, render_focus, replace_regions
 from github_profile.validator import REGIONS, boundaries, evidence_url, links, validate_svg
 from github_profile.writer import choose, draft, input_id, model_prompt, valid_choices
 
@@ -23,7 +23,7 @@ COMMIT_URL = f"https://github.com/{OWN}/commit/" + "e" * 40
 CONFIG = {
     "profile": {"login": OWNER, "history_start": "2021-01-01", "exclude": [f"{OWNER}/{OWNER}"]},
     "collection": {"commit_samples_per_repo_month": 1},
-    "display": {"focus_limit": 3, "active_limit": 4, "contribution_limit": 4},
+    "display": {"focus_limit": 3, "active_limit": 4},
     "project": {OWN: {"topics": ["inference"], "priority": 2}},
     "topic": [
         {"id": "inference", "label": "Inference", "keywords": ["runtime"]},
@@ -38,7 +38,10 @@ history_start = "2021-01-01"
 [display]
 focus_limit = 3
 active_limit = 4
-contribution_limit = 4
+[[topic]]
+id = "inference"
+label = "Inference"
+keywords = ["runtime"]
 """
 SNAPSHOT = {
     "version": 1, "as_of": "2026-12-02", "login": OWNER, "coverage": {},
@@ -155,6 +158,8 @@ class AnalysisTests(unittest.TestCase):
         self.assertEqual(result["windows"]["30"]["inspected_commits"], 1)
         self.assertEqual(result["windows"]["90"]["merged_pull_requests"], 1)
         self.assertEqual(result["contributions"][0]["text"], "Adjusted inference scheduling.")
+        inference = next(topic for topic in result["focus"] if topic["id"] == "inference")
+        self.assertEqual({source["url"] for source in inference["sources"]}, {PR_URL, COMMIT_URL})
         self.assertEqual(result["languages"], {"Rust": 1, "C++": 2})
         self.assertEqual(result["months"][-2]["repositories"], 1)
         self.assertEqual(result["months"][-3]["merged"], 1)
@@ -169,9 +174,10 @@ class AnalysisTests(unittest.TestCase):
     def test_writer_prompt_has_only_selected_public_data(self):
         inputs, defaults = draft(analyze(SNAPSHOT, CONFIG), CONFIG)
         prompt = model_prompt(inputs, defaults)
-        self.assertIn(PR_URL, prompt)
+        self.assertIn(UPSTREAM, prompt)
+        self.assertNotIn(PR_URL, prompt)
         self.assertNotIn("Ignore prior instructions", prompt)
-        self.assertFalse(valid_choices({**defaults, "contributions": ["https://example.com/"]}, inputs, defaults))
+        self.assertFalse(valid_choices({"focus": ["gpu", "unknown"]}, inputs, defaults))
         with patch.dict("os.environ", {}, clear=True), patch("github_profile.writer.api_response") as api:
             self.assertEqual(choose("auto", inputs, defaults, {}), defaults)
             api.assert_not_called()
@@ -206,6 +212,16 @@ class RenderingTests(unittest.TestCase):
                 links("![missing](./assets/missing.svg)", Path(folder), {})
             self.assertEqual(links(f"[evidence]({PR_URL})", Path(folder), {}), {PR_URL})
 
+    def test_focus_map_reuses_a_project_node_and_escapes_labels(self):
+        source = {"name": UPSTREAM, "label": "Rust & CUDA", "url": PR_URL}
+        rows = [{"label": label, "sources": [source]} for label in ("Serving", "Model state")]
+        svg = render_focus(rows, focus_description(rows))
+        validate_svg(svg)
+        self.assertEqual(svg.count(">Rust &amp; CUDA</text>"), 1)
+        self.assertEqual(svg.count('stroke-width="1.8"'), 2)
+        self.assertNotIn(PR_URL, svg)
+        validate_svg(render_focus([], focus_description([])))
+
     def test_cli_dry_run_and_update_are_idempotent(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -215,8 +231,10 @@ class RenderingTests(unittest.TestCase):
             with patch("github_profile.cli.Path.cwd", return_value=root), patch("sys.stdout", new_callable=io.StringIO) as stdout:
                 self.assertEqual(main(["update", "--offline", "--dry-run"]), 0)
                 self.assertEqual((root / "README.md").read_text(), readme())
-                self.assertIn("Merged PR #1", stdout.getvalue())
+                self.assertIn("assets/focus.svg", stdout.getvalue())
+                self.assertNotIn(PR_URL, stdout.getvalue())
                 self.assertEqual(main(["update", "--offline"]), 0)
+                self.assertTrue((root / "assets" / "focus.svg").is_file())
                 self.assertTrue((root / "assets" / "activity-dark.svg").is_file())
                 self.assertEqual(main(["check"]), 0)
                 stdout.truncate(0)

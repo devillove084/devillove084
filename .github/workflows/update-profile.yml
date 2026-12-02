@@ -54,7 +54,7 @@ jobs:
           patch_dir="$RUNNER_TEMP/profile-patch"
           mkdir -p "$patch_dir"
           git rev-parse HEAD > "$patch_dir/base"
-          git diff --binary -- README.md assets/activity-dark.svg assets/activity-light.svg > "$patch_dir/changes.patch"
+          git diff --binary -- README.md assets/focus.svg assets/activity-dark.svg assets/activity-light.svg > "$patch_dir/changes.patch"
           if [[ -s "$patch_dir/changes.patch" ]]; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           else
@@ -101,7 +101,7 @@ jobs:
             echo "::error::The default branch advanced during rendering. Re-run the workflow against the new head."
             exit 1
           fi
-          git apply --index --include=README.md --include=assets/activity-dark.svg --include=assets/activity-light.svg "$patch"
+          git apply --index --include=README.md --include=assets/focus.svg --include=assets/activity-dark.svg --include=assets/activity-light.svg "$patch"
           if git diff --cached --quiet; then
             exit 0
           fi

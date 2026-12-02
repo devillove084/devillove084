@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
-REGIONS = ("CURRENT_FOCUS", "ACTIVE_PROJECTS", "RECENT_CONTRIBUTIONS", "ACTIVITY_OVERVIEW")
+REGIONS = ("CURRENT_FOCUS", "ACTIVE_PROJECTS", "ACTIVITY_OVERVIEW")
 MARKER = re.compile(r"^<!-- PROFILE:([A-Z_]+):(START|END) -->(?=\r?$)", re.MULTILINE)
 EVIDENCE = re.compile(
     r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/"

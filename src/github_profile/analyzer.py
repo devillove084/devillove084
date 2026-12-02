@@ -5,6 +5,8 @@ import re
 from collections import Counter, defaultdict
 from datetime import date
 
+from .validator import evidence_url
+
 CODE = {"implementation", "test", "build"}
 PR_STATE = {"merged": 8, "open": 4, "closed": 1.5}
 QUALITY = {"implementation": 1, "test": 0.75, "build": 0.55, "docs": 0.15, "other": 0.1, "unknown": 0.25}
@@ -125,14 +127,17 @@ def analyze(snapshot, config):
                                       for label, days in (("30", 30), ("90", 90), ("365", 365), ("history", None))}))
     projects.sort(key=lambda project: (-project["score"], project["name"].lower()))
     project_index = {project["name"]: project for project in projects}
-    best_focus = {}
+    focus_sources = defaultdict(list)
     for (_, topic_id), (rank, event) in sorted(focus_evidence.items()):
         recent_topics[topic_id] += rank[0]
-        if topic_id not in best_focus or rank > best_focus[topic_id][0]:
-            best_focus[topic_id] = rank, event
-    focus = [dict(id=topic_id, label=topics[topic_id]["label"],
-                  url=best_focus[topic_id][1]["url"], repository=best_focus[topic_id][1]["repo"])
-             for topic_id, _ in sorted(recent_topics.items(), key=lambda entry: (-entry[1], entry[0]))]
+        focus_sources[topic_id].append((rank, event))
+    focus = []
+    for topic_id, _ in sorted(recent_topics.items(), key=lambda entry: (-entry[1], entry[0])):
+        sources = []
+        for _, event in sorted(focus_sources[topic_id], key=lambda entry: entry[0], reverse=True)[:2]:
+            repo = event["repo"]
+            sources.append(dict(name=repo, label=project_index[repo]["label"], url=evidence_url(event["url"])))
+        focus.append(dict(id=topic_id, label=topics[topic_id]["label"], sources=sources))
 
     all_events = [event for events in evidence_by_repo.values() for event in events]
     candidates = []

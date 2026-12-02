@@ -1,6 +1,6 @@
 # Maintain the dynamic profile
 
-The introduction, selected projects, technical interests, and contact links are edited in the README. Four marked regions show current focus, active projects, upstream PRs, and a six-month activity chart. Extending the topic vocabulary or adding reviewed copy requires editing `profile.toml`. Each reviewed summary is bound to a specific public pull request.
+The introduction, selected projects, technical interests, and contact links are edited in the README. Three marked regions show an engineering focus map, active projects, and a six-month activity chart. Extending the topic vocabulary or adding reviewed summaries to the evidence report requires editing `profile.toml`. Each reviewed summary is bound to a specific public pull request.
 
 ## Run locally
 
@@ -41,11 +41,11 @@ uv run profile update --offline --writer codex
 
 The local writer was built against Codex CLI 0.172.0. It calls `codex exec` using the existing login, a temporary directory, a read-only sandbox, structured output, and disabled shell and web-search tools. Verify flags for other releases with `codex exec --help`. [OpenAI documentation for non-interactive Codex](https://learn.chatgpt.com/docs/non-interactive-mode)
 
-The writer receives approved copy options, public identifiers, languages, dates, and statuses. GitHub titles, descriptions, commit messages, repository README text, patches, and credentials stay outside the prompt. Codex or an API provider may select the topics and contribution angles. The renderer assembles copy from the validated choices and verified summaries, leaving factual wording under repository control. A selection is reused while its input fingerprint matches, including on deterministic runs. The applicable managed region stores a hidden memo whenever the selection changes the default copy.
+The writer receives a shortlist of topic IDs, their approved labels, and the public projects behind them. GitHub titles, descriptions, commit messages, repository README text, patches, and credentials stay outside the prompt. Codex or an API provider may choose which topics the map emphasizes and in what order. The map connects each selected topic to up to two recent public projects. The structured analysis retains the underlying evidence URLs and reviewed PR summaries. A hidden memo reuses a custom selection while its input fingerprint matches, including on deterministic runs.
 
 ## GitHub Actions
 
-The scheduled run starts each Monday at 03:23 UTC. **Run workflow** also supports producing a patch without creating a PR. The default refresh renders from the triggering default-branch revision and proposes a PR only when the README or activity charts changed. It uses a content-addressed branch so retrying an identical patch reuses the same PR. Publication checks the base SHA and leaves a downloadable patch if the base advances or publication fails.
+The scheduled run starts each Monday at 03:23 UTC. **Run workflow** also supports producing a patch without creating a PR. The default refresh renders from the triggering default-branch revision and proposes a PR only when a managed README section or SVG changes. It uses a content-addressed branch so retrying an identical patch reuses the same PR. Publication checks the base SHA and leaves a downloadable patch if the base advances or publication fails.
 
 The collection job has a read-only token. The publication job requests `contents: write` and `pull-requests: write`. Under **Settings → Actions → General → Workflow permissions**, the repository must allow GitHub Actions to create and approve pull requests for the built-in token. This workflow creates PRs. The base branch remains subject to its normal review and merge rules. [GitHub Actions permission settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository)
 
