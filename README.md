@@ -60,7 +60,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-dark.svg">
-    <img src="./assets/focus.svg" alt="Current engineering focus. Accelerator collectives and serving topology from work in Plait. LLM inference runtimes from work in RTP-LLM, Ferrule. Training data and runtime integration from work in RTP-LLM." width="720">
+    <img src="./assets/focus.svg" alt="Current engineering focus. Accelerator collectives and serving topology from work in Plait, deepseek-ai/3FS. LLM inference runtimes from work in macrogrants/alibaba-rtp-llm, Ferrule. GPU kernels and execution from work in Ferrule." width="720">
   </picture>
 </p>
 
@@ -71,8 +71,9 @@
 <!-- PROFILE:ACTIVE_PROJECTS:START -->
 
 - **[Plait](https://github.com/devillove084/Plait)** · Personal project · Dec 2026
-- **[RTP-LLM](https://github.com/alibaba/rtp-llm)** · Upstream contribution · Nov 2026
 - **[Ferrule](https://github.com/devillove084/Ferrule)** · Personal project · Oct 2026
+- **[macrogrants/alibaba-rtp-llm](https://github.com/macrogrants/alibaba-rtp-llm)** · Upstream contribution · Dec 2026
+- **[deepseek-ai/3FS](https://github.com/deepseek-ai/3FS)** · Upstream contribution · Dec 2026
 
 <!-- PROFILE:ACTIVE_PROJECTS:END -->
 
@@ -87,11 +88,11 @@ Accelerator placement and reconfiguration, KV-cache and expert residency, and mo
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
-    <img src="./assets/activity-light.svg" alt="Monthly public activity. Jul, 3 code repositories, 0 merged PRs. Aug, 4 code repositories, 0 merged PRs. Sep, 1 code repository, 0 merged PRs. Oct, 2 code repositories, 2 merged PRs. Nov, 2 code repositories, 2 merged PRs. Dec, 1 code repository, 0 merged PRs." width="350">
+    <img src="./assets/activity-light.svg" alt="Monthly public activity. Jul, 3 code repositories, 0 merged PRs. Aug, 4 code repositories, 0 merged PRs. Sep, 1 code repository, 0 merged PRs. Oct, 2 code repositories, 0 merged PRs. Nov, 2 code repositories, 2 merged PRs. Dec, 3 code repositories, 0 merged PRs." width="350">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg">
-    <img src="./assets/languages-light.svg" alt="Touched files in sampled public changes. Rust 961, Python 270, C++ 228, CUDA 91." width="350">
+    <img src="./assets/languages-light.svg" alt="Touched files in sampled public changes. Rust 965, Python 170, C++ 96, CUDA 88." width="350">
   </picture>
 </p>
 
